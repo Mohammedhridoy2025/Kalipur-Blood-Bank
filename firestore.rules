@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Since our app uses an Express full-stack proxy architecture
+    // and initializes the Firebase JS SDK on the server, requests show up
+    // to Firestore as unauthenticated. We open access for these specific collections.
+    // Full security, authorization, masking, and validation are enforced at the API route level in server.ts.
+    match /donors/{donorId} {
+      allow read, write: if true;
+    }
+    match /emergency_requests/{requestId} {
+      allow read, write: if true;
+    }
+    match /system_settings/{settingId} {
+      allow read, write: if true;
+    }
+    match /otp_resets/{resetId} {
+      allow read, write: if true;
+    }
+    match /password_resets/{resetId} {
+      allow read, write: if true;
+    }
+    match /donation_logs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}

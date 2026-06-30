@@ -1,0 +1,6 @@
+{
+  "name": "Kalipur Blood Bank",
+  "description": "কালিপুর তারুণ্যের শক্তি ব্লাড ব্যাংক অ্যাপ এবং ওয়েবসাইটের জন্য হোমনা এবং এর আশেপাশের এলাকার রক্তদাতাদের নিখুঁত ডাটাবেজ সমাধান।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

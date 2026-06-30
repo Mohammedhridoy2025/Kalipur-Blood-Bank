@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Donor": {
+      "title": "Donor",
+      "description": "A blood donor profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "union": { "type": "string" },
+        "ward": { "type": "string" },
+        "village": { "type": "string" },
+        "lastDonationDate": { "type": "string" },
+        "password": { "type": "string" },
+        "available": { "type": "boolean" },
+        "isBlocked": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["donor", "admin"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["fullName", "bloodGroup", "phoneNumber", "union", "ward", "village", "password", "available", "isBlocked", "role"]
+    },
+    "EmergencyRequest": {
+      "title": "Emergency Request",
+      "description": "An emergency blood request notice posted by an admin or user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientName": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "hospital": { "type": "string" },
+        "location": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "neededDate": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["patientName", "bloodGroup", "hospital", "phoneNumber", "neededDate", "status"]
+    },
+    "SystemSetting": {
+      "title": "System Setting",
+      "description": "Global settings for the web app",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "metaTitle": { "type": "string" },
+        "metaDescription": { "type": "string" },
+        "googleVerificationCode": { "type": "string" },
+        "analyticsCode": { "type": "string" },
+        "unions": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["metaTitle", "metaDescription", "unions"]
+    },
+    "OTPReset": {
+      "title": "OTP Reset",
+      "description": "Verification code record for forgot-password resets",
+      "type": "object",
+      "properties": {
+        "phoneNumber": { "type": "string" },
+        "code": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["phoneNumber", "code", "expiresAt", "verified", "createdAt"]
+    },
+    "PasswordReset": {
+      "title": "Password Reset Request",
+      "description": "User requested password reset pending admin action",
+      "type": "object",
+      "properties": {
+        "phoneNumber": { "type": "string" },
+        "fullName": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved"] },
+        "createdAt": { "type": "string" },
+        "resolvedAt": { "type": "string" }
+      },
+      "required": ["phoneNumber", "fullName", "bloodGroup", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/donors/{donorId}": {
+      "schema": "Donor",
+      "description": "Collection of donor records and credentials"
+    },
+    "/emergency_requests/{requestId}": {
+      "schema": "EmergencyRequest",
+      "description": "Notice board for urgent blood requirements"
+    },
+    "/system_settings/{settingId}": {
+      "schema": "SystemSetting",
+      "description": "Custom configuration, area menus, and SEO parameters"
+    },
+    "/otp_resets/{resetId}": {
+      "schema": "OTPReset",
+      "description": "Temporary verification records for forgotten donor passwords"
+    },
+    "/password_resets/{resetId}": {
+      "schema": "PasswordReset",
+      "description": "Admin mediated password reset requests sent from chat bot"
+    }
+  }
+}
